@@ -6,13 +6,14 @@
    2. <title>    -> nome della scheda del browser
    3. <h1>       -> titolo in corsivo
    4. class="sub"-> frase sotto il titolo
-   5. --accent   -> colore principale (ora bordeaux #7b1e2b); --accent-soft è la versione chiara
+   5. TEMA NERO E ARGENTO (in fondo allo <style>) -> colori
+   6. FIXED_DATE -> data stampata sulle foto Vintage ('' = data del telefono)
 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b0b0c">
 <title>18 anni 📸</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +99,29 @@
   .side small { font-size:11px; color:var(--muted); }
   #galIcon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:22px; }
   #thumb.has #galIcon { display:none; }
+
+  /* ===== TEMA NERO E ARGENTO ===== */
+  :root { --bg:#0b0b0c; --ink:#ececef; --accent:#c9c9ce; --accent-soft:#1d1d20; --muted:#9b9ba2; --card:#141416; --line:#36363b;
+          --silver:linear-gradient(135deg,#f6f6f8 0%,#a3a3aa 28%,#ececf0 50%,#8d8d94 72%,#dedee3 100%); }
+  h1 { background:var(--silver); -webkit-background-clip:text; background-clip:text; color:transparent;
+       filter:drop-shadow(0 1px 0 rgba(255,255,255,.08)); padding:0 4px; }
+  .primary { background:var(--silver); color:#0b0b0c; }
+  .secondary { background:transparent; color:var(--ink); border:1.5px solid var(--accent); }
+  .name input { color:var(--ink); }
+  .name input::placeholder { color:#6f6f76; }
+  #cam { background:var(--bg); }
+  .round { background:var(--accent-soft); color:var(--ink); }
+  .round.on { background:var(--silver); color:#0b0b0c; }
+  .chip { background:transparent; color:var(--ink); border-color:#55555b; }
+  .chip.sel { background:var(--silver); color:#0b0b0c; border-color:transparent; }
+  #viewfinder { box-shadow:0 0 0 2px #55555b; }
+  #shutter { background:var(--silver); border:4px solid #d8d8dd; box-shadow:0 0 0 4px var(--bg) inset; }
+  #thumb { border-color:#8d8d94; }
+  #badge { background:var(--silver); color:#0b0b0c; }
+  #counter { background:var(--accent-soft); border-color:#55555b; }
+  #counter b { color:var(--ink) !important; }
+  #camHelp { background:var(--accent-soft); border-color:#55555b; }
+  #camHelp b { color:#fff; }
 </style>
 </head>
 <body>
@@ -106,7 +130,7 @@
 <section id="home">
   <main>
    <div class="frame" id="frame">
-    <svg id="frameSvg" aria-hidden="true"><path id="framePath" fill="#fff" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round"/></svg>
+    <svg id="frameSvg" aria-hidden="true"><defs><linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset=".3" stop-color="#9c9ca3"/><stop offset=".5" stop-color="#e9e9ed"/><stop offset=".72" stop-color="#8a8a91"/><stop offset="1" stop-color="#dcdce1"/></linearGradient></defs><path id="framePath" fill="#0b0b0c" stroke="url(#silverGrad)" stroke-width="7" stroke-linejoin="round"/></svg>
     <div class="icon">📸</div>
     <h1>La tua macchina analogica</h1>
     <p class="sub">Scatta quante foto vuoi: arrivano tutte nell'album della festa.</p>
@@ -255,8 +279,10 @@
   function fit(w, h) { const s = Math.min(1, MAX_SIDE / Math.max(w, h)); return [Math.round(w * s), Math.round(h * s)]; }
   const baseName = n => String(n || 'foto').replace(/\.[^.]+$/, '');
   const hhmmss = () => new Date().toTimeString().slice(0, 8).replace(/:/g, '');
+  // Data stampata sulle foto Vintage. Lascia '' per usare la data del telefono.
+  const FIXED_DATE = '2026-12-12';
   function dateText() {
-    const d = new Date();
+    const d = FIXED_DATE ? new Date(FIXED_DATE + 'T12:00:00') : new Date();
     return "'" + String(d.getFullYear()).slice(2) + ' ' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getDate()).padStart(2, '0');
   }
 
